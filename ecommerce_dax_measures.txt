@@ -1,0 +1,65 @@
+========================================================
+DAX MEASURES — E-Commerce Profitability & Basket Analysis
+========================================================
+
+1. Total Sales
+--------------------------------------------------------
+Total Sales = SUM('orders'[sales])
+
+
+2. Total Profit
+--------------------------------------------------------
+Total Profit = SUM('orders'[profit])
+
+
+3. Total Orders
+--------------------------------------------------------
+Total Orders = COUNTROWS('orders')
+
+
+4. Profit Margin
+--------------------------------------------------------
+Profit Margin = DIVIDE([Total Profit], [Total Sales])
+
+
+========================================================
+DATA MODEL
+========================================================
+Star schema with 3 tables:
+- orders (fact table, 51,290 rows)
+- customers (dimension, 10,768 unique customers)
+- products (dimension, 1,590 unique products)
+
+Relationships:
+- orders[customer_id] -> customers[customer_id]  (Many-to-One)
+- orders[product_id]  -> products[product_id]    (Many-to-One)
+
+
+========================================================
+DASHBOARD VISUALS
+========================================================
+- 4 KPI cards: Total Sales, Total Profit, Total Orders, Profit Margin
+- Clustered column chart: Total Profit by Sub-Category (Tables highlighted red - only loss-making sub-category)
+- Donut chart: Total Profit by Customer Segment
+- Matrix (drill-down): Category -> Sub-Category, with Total Sales / Total Profit / Total Orders
+- Filter panel: Category, Segment, Region, Order Date (range) slicers
+
+
+========================================================
+KEY RESULTS (from cleaned dataset, 51,290 rows)
+========================================================
+Total Sales: (see dashboard - in the millions)
+Total Profit: ~$1,467,457
+Overall Profit Margin: ~11.6%
+
+Top 3 profit-driving sub-categories:
+Copiers (17.0%) + Phones (14.5%) + Bookcases (10.9%) = 42.4% of total profit
+
+Profit by segment:
+Consumer:    $749,239.78 (26,518 orders)
+Corporate:   $441,208.33 (15,429 orders)
+Home Office: $277,009.18 (9,343 orders)
+
+Notable finding:
+Tables sub-category is the only one with negative profit (-$72,115.40)
+despite having $836,081.88 in sales - likely due to heavy discounting.
